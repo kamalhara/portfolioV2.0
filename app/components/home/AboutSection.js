@@ -42,6 +42,8 @@ export default function AboutSection() {
           className="ui-nudge inline-flex items-center gap-1 underline underline-offset-4 transition-colors hover:text-foreground"
           target="_blank"
           rel="noopener noreferrer"
+          data-ph-capture-attribute-action="resume-open"
+          data-ph-capture-attribute-location="about"
         >
           view resume <ArrowUpRight size={12} />
         </a>

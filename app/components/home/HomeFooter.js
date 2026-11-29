@@ -26,6 +26,9 @@ export default function HomeFooter() {
           href={portfolio.linkedin}
           target="_blank"
           rel="noopener noreferrer"
+          data-ph-capture-attribute-action="social-click"
+          data-ph-capture-attribute-platform="linkedin"
+          data-ph-capture-attribute-location="footer"
         >
           LinkedIn
         </a>
@@ -33,6 +36,11 @@ export default function HomeFooter() {
         <a
           className="ui-nudge inline-block text-muted-foreground underline decoration-[0.5px] underline-offset-4 transition-colors hover:text-foreground"
           href="https://x.com/hara_kamal56547"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ph-capture-attribute-action="social-click"
+          data-ph-capture-attribute-platform="x"
+          data-ph-capture-attribute-location="footer"
         >
           X
         </a>
@@ -40,6 +48,9 @@ export default function HomeFooter() {
         <a
           className="ui-nudge inline-block text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
           href={`mailto:${portfolio.email}`}
+          data-ph-capture-attribute-action="social-click"
+          data-ph-capture-attribute-platform="email"
+          data-ph-capture-attribute-location="footer"
         >
           Email
         </a>
@@ -48,6 +59,9 @@ export default function HomeFooter() {
           href={portfolio.github}
           target="_blank"
           rel="noopener noreferrer"
+          data-ph-capture-attribute-action="social-click"
+          data-ph-capture-attribute-platform="github"
+          data-ph-capture-attribute-location="footer"
         >
           GitHub
         </a>
@@ -56,6 +70,8 @@ export default function HomeFooter() {
           href={portfolio.resume}
           target="_blank"
           rel="noopener noreferrer"
+          data-ph-capture-attribute-action="resume-open"
+          data-ph-capture-attribute-location="footer"
         >
           Résumé
         </a>

@@ -34,6 +34,9 @@ export default function ProjectsSection() {
               <Link
                 href={`/project/${project.slug}`}
                 className="ui-nudge block w-fit max-w-full"
+                data-ph-capture-attribute-action="project-open"
+                data-ph-capture-attribute-project={project.slug}
+                data-ph-capture-attribute-location="home"
               >
                 <span className="flex flex-wrap items-center gap-2.25 text-foreground transition-colors">
                   {project.title}
@@ -59,6 +62,8 @@ export default function ProjectsSection() {
       <Link
         href="/project"
         className="ui-nudge mt-7 inline-block text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+        data-ph-capture-attribute-action="projects-index"
+        data-ph-capture-attribute-location="home"
       >
         more projects
       </Link>

@@ -119,6 +119,8 @@ export default async function ProjectDetailPage({ params }) {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-ph-capture-attribute-action="project-live"
+                  data-ph-capture-attribute-project={project.slug}
                 >
                   {project.type === "Open Source"
                     ? "Documentation"
@@ -132,6 +134,8 @@ export default async function ProjectDetailPage({ params }) {
                   href={project.code}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-ph-capture-attribute-action="project-source"
+                  data-ph-capture-attribute-project={project.slug}
                 >
                   <CodeXml size={14} /> Source code
                   <ArrowUpRight size={13} />
@@ -230,7 +234,10 @@ export default async function ProjectDetailPage({ params }) {
             <h2 id="related-heading" className="text-base font-medium">
               More to explore
             </h2>
-            <Link href="/project" className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+            <Link
+              href="/project"
+              className="inline-flex items-center gap-1 text-xs text-muted-foreground"
+            >
               All projects <ArrowUpRight size={12} />
             </Link>
           </div>

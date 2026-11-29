@@ -39,6 +39,8 @@ export function EmailCopy() {
       className="ui-press mt-5.5 inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-3.5"
       type="button"
       onClick={copyEmail}
+      data-ph-capture-attribute-action="email-copy"
+      data-ph-capture-attribute-location="intro"
     >
       {copied ? (
         <FiCheck className="content-enter" aria-hidden="true" />
