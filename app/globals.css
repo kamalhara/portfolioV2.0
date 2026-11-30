@@ -739,6 +739,19 @@ img {
   color: var(--color-foreground);
   background: var(--color-card);
 }
+.react-activity-calendar__tooltip {
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  background-color: var(--color-card);
+  color: var(--color-foreground);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
 .project-action {
   display: inline-flex;
   min-height: 36px;
