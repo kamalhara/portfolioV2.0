@@ -209,7 +209,7 @@ export default function PortfolioActivity() {
       </div>
 
       <div
-        className="activity-calendar overflow-x-auto rounded-xl border border-border/60 bg-background/45 px-3 py-3 text-muted-foreground [scrollbar-width:thin] [&>div]:min-w-177.5 [&_svg]:max-w-none"
+        className="activity-calendar overflow-x-auto rounded-xl border border-border/60 bg-background/45 px-3 py-3 text-muted-foreground [&_svg]:max-w-none"
         onMouseLeave={() => setHoveredDay(null)}
       >
         <GitHubCalendar
@@ -220,10 +220,10 @@ export default function PortfolioActivity() {
             dark: palette.dark,
           }}
           year={selectedYear}
-          blockSize={11}
-          blockMargin={3.5}
-          blockRadius={3.5}
-          fontSize={11}
+          blockSize={10}
+          blockMargin={3}
+          blockRadius={3}
+          fontSize={10.5}
           showWeekdayLabels={["mon", "wed", "fri"]}
           showColorLegend={false}
           showTotalCount={false}

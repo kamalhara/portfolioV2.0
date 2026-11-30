@@ -752,6 +752,16 @@ img {
   font-size: 11px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
 }
+.activity-calendar,
+.activity-calendar .react-activity-calendar__scroll-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.activity-calendar::-webkit-scrollbar,
+.activity-calendar
+  .react-activity-calendar__scroll-container::-webkit-scrollbar {
+  display: none;
+}
 .project-action {
   display: inline-flex;
   min-height: 36px;
