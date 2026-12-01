@@ -139,8 +139,6 @@ export const projectSummaries = {
   productify: "A product directory built for makers and communities.",
   "natours-backend-api": "A secure REST API for tour booking and management.",
   "the-wild-oasis-staff": "A hotel operations dashboard for staff and owners.",
-  "dine-time-app":
-    "A mobile app for discovering restaurants and booking tables.",
   "the-wild-oasis": "A guest-facing booking experience for hotel stays.",
   nexcent: "An accessible, responsive authentication interface.",
   "world-wise": "A travel journal built around an interactive map.",

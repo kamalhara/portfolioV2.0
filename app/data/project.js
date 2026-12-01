@@ -166,35 +166,6 @@ export const projects = [
     live: "https://the-wild-oasis-staff-mauve.vercel.app/",
   },
   {
-    title: "DineTime",
-    slug: "dine-time-app",
-    frontEnd: "React Native, Expo, NativeWind",
-    backEnd: null,
-    description:
-      "A cross-platform restaurant discovery and table-reservation app with authentication, restaurant details, booking, and reservation history.",
-    technologies: "React Native · Expo · Firebase · NativeWind",
-    overview:
-      "DineTime helps people browse restaurants, choose a date, time, and party size, and make a table reservation. Its React Native and Expo client uses Firebase for authentication and data, with AsyncStorage for local persistence. Offline support and push notifications are listed as future work in the repository.",
-    keyFeatures: [
-      "Restaurant browsing with detail pages and location-oriented discovery",
-      "Table booking with date, time, and party-size selection",
-      "Reservation history and profile screens",
-      "Account sign-in and sign-up backed by Firebase",
-      "React Native and Expo screens styled with NativeWind",
-      "AsyncStorage for local persistence",
-    ],
-    screenshot: [
-      "dine-time/welcome.webp",
-      "dine-time/login.webp",
-      "dine-time/home.webp",
-      "dine-time/book.webp",
-    ],
-    cover: "/dine-time/home.webp",
-    tone: "orange",
-    type: "Mobile App",
-    code: "https://github.com/kamalhara/dine-time",
-  },
-  {
     title: "The Wild Oasis",
     slug: "the-wild-oasis",
     frontEnd: "Next.js, Supabase, Tailwind CSS",

@@ -39,8 +39,8 @@ test("project descriptions match the linked repositories' core facts", () => {
   const bySlug = Object.fromEntries(
     projects.map((project) => [project.slug, project]),
   );
-  assert.match(bySlug["dine-time-app"].description, /restaurant/i);
-  assert.doesNotMatch(bySlug["dine-time-app"].description, /expense/i);
+  assert.match(bySlug.ryde.description, /ride-booking/i);
+  assert.doesNotMatch(bySlug.ryde.description, /restaurant/i);
   assert.match(bySlug["the-wild-oasis-staff"].technologies, /Vite/);
   assert.doesNotMatch(bySlug["the-wild-oasis-staff"].technologies, /Next\.js/);
   assert.doesNotMatch(
@@ -88,10 +88,8 @@ test("gallery assets are unique, normalized, and real for every project", () => 
     [],
   );
   assert.equal(
-    getProjectImages(
-      projects.find((project) => project.slug === "dine-time-app"),
-    )[0],
-    "/dine-time/welcome.webp",
+    getProjectImages(projects.find((project) => project.slug === "ryde"))[0],
+    "/ryde/welcome.webp",
   );
 });
 
@@ -101,5 +99,5 @@ test("collection filters account for every project type", () => {
     const category = getProjectCategory(project);
     counts[category] = (counts[category] ?? 0) + 1;
   }
-  assert.deepEqual(counts, { "Open Source": 1, Mobile: 3, Web: 5, APIs: 1 });
+  assert.deepEqual(counts, { "Open Source": 1, Mobile: 2, Web: 5, APIs: 1 });
 });

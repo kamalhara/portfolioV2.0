@@ -125,7 +125,6 @@ function projectInQuestion(question: string) {
       "wildoasisdashboard",
       "ownerdashboard",
     ],
-    "dine-time-app": ["dinetime"],
     "world-wise": ["worldwise", "wordwise"],
   };
   const aliased = projects.find((project) =>

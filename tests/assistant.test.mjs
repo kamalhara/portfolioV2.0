@@ -127,8 +127,8 @@ test("common project names retrieve the intended project", () => {
     "project:natours-backend-api",
   );
   assert.equal(
-    selectEvidence("What is Dine Time?", knowledge, knowledge)[0].id,
-    "project:dine-time-app",
+    selectEvidence("What is Ryde?", knowledge, knowledge)[0].id,
+    "project:ryde",
   );
   assert.equal(
     selectEvidence(
