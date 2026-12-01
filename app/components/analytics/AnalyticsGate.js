@@ -51,27 +51,26 @@ export default function AnalyticsGate({ passcodeConfigured }) {
       <section className="max-w-120 rounded-[15px] border border-border bg-card p-6">
         <div className="mb-3 inline-flex items-center gap-2 text-[10px] tracking-[.14em] text-muted-foreground uppercase [font-family:var(--font-geist-mono)]">
           <Lock size={12} />
-          Private telemetry
+          Restricted access
         </div>
         <h1 className="text-[24px] leading-[1.25] font-medium tracking-[-.04em]">
-          Portfolio Analytics
+          Owner Authentication
         </h1>
 
         {passcodeConfigured ? (
           <>
             <p className="mt-2 text-sm text-muted-foreground">
-              Enter your analytics passcode to view PostHog traffic, time on
-              page, clicks, and session replays.
+              This route is private. Enter your passcode to continue.
             </p>
             <form onSubmit={onSubmit} className="mt-5 space-y-3">
               <label className="block">
-                <span className="sr-only">Analytics passcode</span>
+                <span className="sr-only">Passcode</span>
                 <input
                   type="password"
                   autoComplete="current-password"
                   value={passcode}
                   onChange={(event) => setPasscode(event.target.value)}
-                  placeholder="ANALYTICS_PASSCODE"
+                  placeholder="Enter passcode"
                   className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-border-strong focus:outline-none [font-family:var(--font-geist-mono)]"
                 />
               </label>

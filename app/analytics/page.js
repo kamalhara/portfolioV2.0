@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import PortfolioDock from "@/app/components/Dock";
 import AnalyticsDashboard from "@/app/components/analytics/AnalyticsDashboard";
 import AnalyticsGate from "@/app/components/analytics/AnalyticsGate";
 import {
   ANALYTICS_COOKIE_NAME,
+  ANALYTICS_GATE_COOKIE_NAME,
+  extractClientIp,
+  hasAnalyticsGateAccess,
   isAnalyticsPasscodeRequired,
   isAuthorizedAnalyticsRequest,
+  isIpAllowed,
 } from "@/app/lib/analyticsAuth";
 import {
   getAnalyticsDashboardData,
@@ -18,25 +23,50 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Analytics",
-  description: "Private portfolio analytics powered by PostHog.",
+  description: "Private portfolio analytics.",
   robots: { index: false, follow: false },
 };
 
 export default async function AnalyticsPage() {
+  const headerList = await headers();
   const cookieStore = await cookies();
-  const cookieValue = cookieStore.get(ANALYTICS_COOKIE_NAME)?.value;
+  const clientIp = extractClientIp(headerList);
+  const userAgent = headerList.get("user-agent") || "";
   const passcode = process.env.ANALYTICS_PASSCODE;
   const apiKey = process.env.POSTHOG_PERSONAL_API_KEY;
-  const passcodeRequired = isAnalyticsPasscodeRequired({
-    passcode,
-    nodeEnv: process.env.NODE_ENV,
-  });
+  const accessKey = process.env.ANALYTICS_ACCESS_KEY;
 
+  if (!isIpAllowed(clientIp, process.env.ANALYTICS_ALLOWED_IPS)) {
+    notFound();
+  }
+
+  if (process.env.NODE_ENV === "production" && !passcode?.trim()) {
+    notFound();
+  }
+
+  const sessionCookie = cookieStore.get(ANALYTICS_COOKIE_NAME)?.value;
+  const gateCookie = cookieStore.get(ANALYTICS_GATE_COOKIE_NAME)?.value;
+
+  if (
+    !hasAnalyticsGateAccess({
+      gateCookieValue: gateCookie,
+      sessionCookieValue: sessionCookie,
+      accessKey,
+      passcode,
+      apiKey,
+      userAgent,
+    })
+  ) {
+    notFound();
+  }
+
+  const passcodeRequired = isAnalyticsPasscodeRequired();
   const authorized = isAuthorizedAnalyticsRequest({
-    cookieValue,
+    cookieValue: sessionCookie,
     passcode,
     apiKey,
-    nodeEnv: process.env.NODE_ENV,
+    accessKey,
+    userAgent,
   });
 
   if (!authorized) {
@@ -45,7 +75,6 @@ export default async function AnalyticsPage() {
         <AnalyticsGate
           passcodeConfigured={Boolean(passcode && passcode.trim())}
         />
-        <PortfolioDock />
       </div>
     );
   }
@@ -88,11 +117,6 @@ export default async function AnalyticsPage() {
                   {key}=...
                 </li>
               ))}
-              {!passcode?.trim() && (
-                <li className="rounded-lg border border-border/70 bg-background/60 px-3 py-2 text-muted-foreground">
-                  ANALYTICS_PASSCODE=... (required in production)
-                </li>
-              )}
             </ul>
             <p className="mt-4 text-xs text-muted-foreground">
               In PostHog: create a <strong>Personal API Key</strong> with{" "}
