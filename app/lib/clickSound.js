@@ -14,7 +14,10 @@ export function createClickSamples(sampleRate) {
     const envelope = pulse(time) * (1 - progress * progress);
     lowPass += trebleFilter * (Math.random() * 2 - 1 - lowPass);
     body += bodyFilter * (lowPass - body);
-    samples[index] = Math.max(-1, Math.min(1, lowPass - body)) * 0.5 * envelope;
+    samples[index] = Math.max(
+      -0.033,
+      Math.min(0.033, (lowPass - body) * 0.32 * envelope),
+    );
   }
   return samples;
 }

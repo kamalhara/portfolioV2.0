@@ -10,6 +10,7 @@ import ProjectGallery from "@/app/components/projects/ProjectGallery";
 import ProjectCard from "@/app/components/projects/ProjectCard";
 import AskAboutProject from "@/app/components/projects/AskAboutProject";
 import ProjectSectionNav from "@/app/components/projects/ProjectSectionNav";
+import StateGlyphPlayground from "@/app/components/projects/StateGlyphPlayground";
 import {
   getProjectCategory,
   getProjectImages,
@@ -149,6 +150,8 @@ export default async function ProjectDetailPage({ params }) {
             <ProjectPreview project={project} large preload />
           </figure>
           <ProjectSectionNav sections={sections} />
+
+          {slug === "stateglyph" && <StateGlyphPlayground />}
 
           <section id="overview" className="project-detail-section">
             <p className="project-section-kicker">01 / The idea</p>

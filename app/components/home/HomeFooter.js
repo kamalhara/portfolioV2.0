@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { FileText, Mail } from "lucide-react";
 import LinkPreview from "@/app/components/ui/LinkPreview";
@@ -115,6 +116,24 @@ export default function HomeFooter() {
             Résumé
           </a>
         </LinkPreview>
+      </nav>
+
+      <nav
+        className="mt-3 flex flex-wrap justify-center gap-4 text-[11px] text-muted-foreground/85 [font-family:var(--font-geist-mono)]"
+        aria-label="Site pages"
+      >
+        <Link href="/about" className="hover:text-foreground">
+          /about
+        </Link>
+        <Link href="/uses" className="hover:text-foreground">
+          /uses
+        </Link>
+        <Link href="/project" className="hover:text-foreground">
+          /project
+        </Link>
+        <Link href="/support" className="hover:text-foreground">
+          /support
+        </Link>
       </nav>
     </footer>
   );

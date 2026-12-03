@@ -36,7 +36,7 @@ export function EmailCopy() {
 
   return (
     <button
-      className="ui-press mt-5.5 inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-3.5"
+      className="ui-press inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-3.5"
       type="button"
       onClick={copyEmail}
       data-ph-capture-attribute-action="email-copy"

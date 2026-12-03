@@ -6,12 +6,15 @@ import {
   CornerDownLeft,
   FileText,
   FolderKanban,
+  HeartHandshake,
   House,
   HousesIcon,
   Layers3,
   Mail,
   MessageCircle,
+  Send,
   UserRound,
+  Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -24,7 +27,9 @@ import { BsArrowLeftCircle, BsHouse } from "react-icons/bs";
 import { TfiArrowCircleLeft } from "react-icons/tfi";
 import { usePathname, useRouter } from "next/navigation";
 import Assisstant from "@/app/components/Assisstant";
+import QuickNoteDrawer from "@/app/components/contact/QuickNoteDrawer";
 import { assistantOpenEvent } from "@/app/lib/assistantEvents";
+import { contactOpenEvent } from "@/app/lib/contactEvents";
 import { setTheme, useTheme } from "@/app/lib/useTheme";
 import HoverBadge from "@/app/components/HoverBadge";
 import { lockDialogScroll } from "@/app/lib/dialogViewport";
@@ -82,6 +87,41 @@ const commandGroups = [
         description: "Ask me anything",
         action: "assistant",
         icon: LuBot,
+      },
+      {
+        label: "Send a note",
+        description: "Quick message to Kamal",
+        action: "contact",
+        icon: Send,
+      },
+    ],
+  },
+  {
+    label: "Pages",
+    items: [
+      {
+        label: "About",
+        description: "Journey, timeline & story",
+        href: "/about",
+        icon: UserRound,
+      },
+      {
+        label: "Uses",
+        description: "Engineering stack & tooling",
+        href: "/uses",
+        icon: Wrench,
+      },
+      {
+        label: "Projects",
+        description: "Full project archive",
+        href: "/project",
+        icon: FolderKanban,
+      },
+      {
+        label: "Support",
+        description: "Open source & StateGlyph",
+        href: "/support",
+        icon: HeartHandshake,
       },
     ],
   },
@@ -377,9 +417,18 @@ export default function PortfolioDock() {
                                       ? "noopener noreferrer"
                                       : undefined
                                   }
-                                  onClick={() => {
+                                  onClick={(event) => {
                                     if (item.action === "assistant") {
                                       openAssistant();
+                                    } else if (item.action === "contact") {
+                                      closeSearch();
+                                      window.dispatchEvent(
+                                        new CustomEvent(contactOpenEvent, {
+                                          detail: {
+                                            trigger: event.currentTarget,
+                                          },
+                                        }),
+                                      );
                                     } else {
                                       closeSearch();
                                     }
@@ -660,6 +709,8 @@ export default function PortfolioDock() {
           </nav>
         </div>
       </div>
+
+      <QuickNoteDrawer />
     </>
   );
 }
