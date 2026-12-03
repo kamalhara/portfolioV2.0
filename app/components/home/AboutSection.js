@@ -1,5 +1,6 @@
 import { portfolio } from "@/app/data/portfolio";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
+import LinkPreview from "@/app/components/ui/LinkPreview";
 import AboutInteractive from "./AboutInteractive";
 import DoodleSignature from "./DoodleSignature";
 
@@ -37,16 +38,24 @@ export default function AboutSection() {
             </li>
           ))}
         </ul>
-        <a
-          href={portfolio.resume}
-          className="ui-nudge inline-flex items-center gap-1 underline underline-offset-4 transition-colors hover:text-foreground"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-ph-capture-attribute-action="resume-open"
-          data-ph-capture-attribute-location="about"
+        <LinkPreview
+          title="Résumé PDF"
+          handle="kamalveer-singh-resume.pdf"
+          description="Open one-page PDF in a new tab."
+          icon={<FileText size={12} />}
+          align="right"
         >
-          view resume <ArrowUpRight size={12} />
-        </a>
+          <a
+            href={portfolio.resume}
+            className="ui-nudge inline-flex items-center gap-1 underline underline-offset-4 transition-colors hover:text-foreground"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ph-capture-attribute-action="resume-open"
+            data-ph-capture-attribute-location="about"
+          >
+            view resume <ArrowUpRight size={12} />
+          </a>
+        </LinkPreview>
       </div>
     </section>
   );

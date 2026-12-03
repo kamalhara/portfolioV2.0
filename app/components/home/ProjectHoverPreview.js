@@ -18,7 +18,7 @@ export function IPhoneFrame({ children }) {
 
 export default function ProjectHoverPreview({ project, src }) {
   return (
-    <div className="pointer-events-none absolute inset-y-0 right-0 left-117 z-10 hidden scale-[0.97] opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:pointer-events-auto group-hover:scale-100 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:scale-100 group-focus-within:opacity-100 motion-reduce:scale-100 min-[800px]:block">
+    <div className="project-hover-preview pointer-events-none absolute inset-y-0 right-0 left-117 z-20 hidden scale-[0.97] opacity-0 transition-[opacity,transform,scale] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:pointer-events-auto group-hover:scale-100 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:scale-100 group-focus-within:opacity-100 motion-reduce:scale-100 min-[800px]:block">
       <div className="ml-3 flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xl">
         <div
           className="relative min-h-0 flex-1 px-2.5 pt-2.5"

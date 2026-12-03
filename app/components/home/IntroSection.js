@@ -1,5 +1,6 @@
 import { portfolio } from "@/app/data/portfolio";
 import { EmailCopy } from "@/app/ui/Widgets";
+import IntroRoleFlip from "./IntroRoleFlip";
 import VisitorCount from "./VisitorCount";
 
 export default function IntroSection() {
@@ -10,7 +11,7 @@ export default function IntroSection() {
           <h1 className="text-[19.6px] leading-[1.4] font-medium tracking-[-0.035em]">
             {portfolio.name}
           </h1>
-          <p className="text-muted-foreground">{portfolio.role}</p>
+          <IntroRoleFlip fallbackRole={portfolio.role} />
         </div>
         <VisitorCount />
       </div>

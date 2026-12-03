@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import CardSpotlight from "@/app/components/ui/CardSpotlight";
 import ProjectTypeBadge from "@/app/components/ProjectTypeBadge";
 import StateglyphDownloadsBadge from "@/app/components/StateglyphDownloadsBadge";
 import { projectSummaries } from "@/app/data/portfolio";
@@ -10,7 +11,11 @@ export default function ProjectCard({ project, featured = false }) {
     <Link
       href={`/project/${project.slug}`}
       className={`project-card ${featured ? "project-card-featured" : ""}`}
+      data-ph-capture-attribute-action="project-open"
+      data-ph-capture-attribute-project={project.slug}
+      data-ph-capture-attribute-location="collection"
     >
+      <CardSpotlight />
       <div className="project-card-media">
         <ProjectPreview project={project} large={featured} preload={featured} />
       </div>
