@@ -4,6 +4,7 @@ import {
   Activity,
   BriefcaseBusiness,
   CornerDownLeft,
+  DraftingCompass,
   FileText,
   FolderKanban,
   HeartHandshake,
@@ -31,8 +32,14 @@ import QuickNoteDrawer from "@/app/components/contact/QuickNoteDrawer";
 import { assistantOpenEvent } from "@/app/lib/assistantEvents";
 import { contactOpenEvent } from "@/app/lib/contactEvents";
 import { setTheme, useTheme } from "@/app/lib/useTheme";
+import { toggleBlueprint, useBlueprint } from "@/app/lib/useBlueprint";
 import HoverBadge from "@/app/components/HoverBadge";
 import { lockDialogScroll } from "@/app/lib/dialogViewport";
+
+import { detentTickEvent } from "@/app/components/InteractionSounds";
+
+const textInputSelector =
+  'input, textarea, select, [contenteditable="true"], [contenteditable=""]';
 
 const quickLinks = [
   {
@@ -158,6 +165,7 @@ export default function PortfolioDock() {
   const pathname = usePathname();
   const router = useRouter();
   const light = useTheme() === "light";
+  const blueprint = useBlueprint();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
@@ -231,20 +239,77 @@ export default function PortfolioDock() {
         setMenuOpen(false);
         setAssistantOpen(false);
         setSearchOpen(true);
-      } else if (
-        event.key === "Escape" &&
-        (searchOpen || assistantOpen || menuOpen)
-      ) {
+        return;
+      }
+
+      if (event.key === "Escape" && (searchOpen || assistantOpen || menuOpen)) {
         setSearchOpen(false);
         setAssistantOpen(false);
         setMenuOpen(false);
         if (menuOpen) navigationButtonRef.current?.focus();
+        return;
       }
+
+      if (
+        searchOpen ||
+        assistantOpen ||
+        menuOpen ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        document.querySelector('[role="dialog"]')
+      ) {
+        return;
+      }
+
+      const activeTarget = event.target;
+      if (
+        activeTarget instanceof Element &&
+        activeTarget.closest(textInputSelector)
+      ) {
+        return;
+      }
+
+      const key = event.key.toUpperCase();
+      if (key === "T") {
+        event.preventDefault();
+        setTheme(light ? "dark" : "light");
+        window.dispatchEvent(new CustomEvent(detentTickEvent));
+        return;
+      }
+
+      const matchedLink = quickLinks.find((item) => item.shortcut === key);
+      if (!matchedLink) return;
+
+      event.preventDefault();
+      window.dispatchEvent(new CustomEvent(detentTickEvent));
+
+      if (matchedLink.href === "/") {
+        if (pathname === "/") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          router.push("/");
+        }
+        return;
+      }
+
+      const hashIndex = matchedLink.href.indexOf("#");
+      if (pathname === "/" && hashIndex !== -1) {
+        const targetId = matchedLink.href.slice(hashIndex + 1);
+        const section = document.getElementById(targetId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+      }
+
+      router.push(matchedLink.href);
     }
 
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, [assistantOpen, menuOpen, searchOpen]);
+  }, [assistantOpen, light, menuOpen, pathname, router, searchOpen]);
 
   function toggleTheme() {
     setTheme(light ? "dark" : "light");
@@ -289,7 +354,10 @@ export default function PortfolioDock() {
       ),
     }))
     .filter((group) => group.items.length);
-  const showSettings = "toggle theme light dark".includes(searchTerm);
+  const showThemeSetting = "toggle theme light dark".includes(searchTerm);
+  const showBlueprintSetting =
+    "toggle blueprint x-ray spec grid inspector mode".includes(searchTerm);
+  const showSettings = showThemeSetting || showBlueprintSetting;
 
   return (
     <>
@@ -457,24 +525,56 @@ export default function PortfolioDock() {
                           <h3 className="mx-1 px-2 py-2 text-xs font-medium text-muted-foreground">
                             Settings
                           </h3>
-                          <button
-                            type="button"
-                            onClick={toggleTheme}
-                            className="ui-press mx-1 flex w-[calc(100%-0.5rem)] cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2.5 text-left text-[13px] leading-none transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring/40 dark:hover:bg-foreground/10"
-                          >
-                            {light ? (
-                              <FiMoon
-                                className="size-4 shrink-0 text-foreground/80"
+                          {showThemeSetting && (
+                            <button
+                              type="button"
+                              onClick={toggleTheme}
+                              className="ui-press mx-1 flex w-[calc(100%-0.5rem)] cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2.5 text-left text-[13px] leading-none transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring/40 dark:hover:bg-foreground/10"
+                            >
+                              {light ? (
+                                <FiMoon
+                                  className="size-4 shrink-0 text-foreground/80"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <FiSun
+                                  className="size-4 shrink-0 text-foreground/80"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span className="flex-1">Toggle Theme</span>
+                              <div className="rounded-md border border-border bg-background/70 px-1.5 py-0.5 text-[12px] text-muted-foreground">
+                                T
+                              </div>
+                            </button>
+                          )}
+                          {showBlueprintSetting && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                toggleBlueprint();
+                                closeSearch();
+                              }}
+                              className="ui-press mx-1 flex w-[calc(100%-0.5rem)] cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2.5 text-left text-[13px] leading-none transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring/40 dark:hover:bg-foreground/10"
+                            >
+                              <DraftingCompass
+                                className={`size-4.25 shrink-0 ${
+                                  blueprint
+                                    ? "text-foreground"
+                                    : "text-foreground/80"
+                                }`}
                                 aria-hidden="true"
                               />
-                            ) : (
-                              <FiSun
-                                className="size-4 shrink-0 text-foreground/80"
-                                aria-hidden="true"
-                              />
-                            )}
-                            <span>Toggle Theme</span>
-                          </button>
+                              <span className="flex-1">
+                                {blueprint
+                                  ? "Exit Blueprint Mode"
+                                  : "Toggle Blueprint Mode"}
+                              </span>
+                              <div className="rounded-md border border-border bg-background/70 px-1.5 py-0.5 text-[12px] text-muted-foreground">
+                                ⇧B
+                              </div>
+                            </button>
+                          )}
                         </div>
                       )}
 
@@ -630,6 +730,31 @@ export default function PortfolioDock() {
               ) : (
                 <FiSun className="size-4.25" aria-hidden="true" />
               )}
+            </button>
+
+            <button
+              type="button"
+              aria-label={
+                blueprint
+                  ? "Exit blueprint spec mode"
+                  : "Enable blueprint spec mode"
+              }
+              aria-pressed={blueprint}
+              data-cursor={blueprint ? "Exit spec" : "Blueprint"}
+              onClick={toggleBlueprint}
+              className={`hover-badge-trigger ui-press relative flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring ${
+                blueprint
+                  ? "bg-foreground/10 text-foreground"
+                  : "text-foreground/80 hover:bg-foreground/5 [html.dark_&]:hover:bg-foreground/10"
+              }`}
+            >
+              <DraftingCompass
+                className={`size-4.25 transition-transform duration-200 ${
+                  blueprint ? "-rotate-12" : ""
+                }`}
+                aria-hidden="true"
+              />
+              <HoverBadge label={blueprint ? "Exit spec" : "Blueprint"} />
             </button>
 
             {pathname !== "/" && (

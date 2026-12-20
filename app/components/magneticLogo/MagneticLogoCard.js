@@ -13,7 +13,15 @@ import {
 
 export default function MagneticLogoCard() {
   const canvasRef = useRef(null);
-  const pointerRef = useRef({ inside: false, field: false, x: 0, y: 0 });
+  const pointerRef = useRef({
+    inside: false,
+    field: false,
+    holding: false,
+    holdStart: 0,
+    suppressClick: false,
+    x: 0,
+    y: 0,
+  });
   const ripplesRef = useRef([]);
 
   useEffect(() => {
@@ -85,7 +93,19 @@ export default function MagneticLogoCard() {
         let targetX = dot.homeX;
         let targetY = dot.homeY;
 
-        if (!reducedMotion.matches && pointer.field) {
+        if (!reducedMotion.matches && pointer.holding) {
+          const charge = Math.min(1, (now - pointer.holdStart) / 360);
+          const attractRadius = size * (0.28 + charge * 0.14);
+          const dx = pointer.x - dot.homeX;
+          const dy = pointer.y - dot.homeY;
+          const distance = Math.hypot(dx, dy);
+          if (distance < attractRadius && distance > 0.5) {
+            const pull = Math.pow(1 - distance / attractRadius, 1.35);
+            const strength = pull * (0.38 + charge * 0.44);
+            targetX += dx * strength;
+            targetY += dy * strength;
+          }
+        } else if (!reducedMotion.matches && pointer.field) {
           const dx = dot.homeX - pointer.x;
           const dy = dot.homeY - pointer.y;
           const distance = Math.hypot(dx, dy);
@@ -133,6 +153,15 @@ export default function MagneticLogoCard() {
       }
 
       if (pointer.inside) {
+        if (pointer.holding && !reducedMotion.matches) {
+          const charge = Math.min(1, (now - pointer.holdStart) / 360);
+          const ringRadius = Math.max(8, size * (0.11 - charge * 0.045));
+          context.strokeStyle = `rgba(255, 77, 13, ${0.28 + charge * 0.42})`;
+          context.lineWidth = 1.1;
+          context.beginPath();
+          context.arc(pointer.x, pointer.y, ringRadius, 0, Math.PI * 2);
+          context.stroke();
+        }
         const arm = Math.max(5, size * 0.033);
         context.strokeStyle = "#ffe4d8";
         context.lineWidth = 1.4;
@@ -167,24 +196,59 @@ export default function MagneticLogoCard() {
     pointer.field = true;
   }
 
+  function startHold(event) {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    updatePointer(event);
+    const pointer = pointerRef.current;
+    pointer.holding = true;
+    pointer.holdStart = performance.now();
+    pointer.suppressClick = false;
+  }
+
+  function endHold(event, { emitRipple = true } = {}) {
+    const pointer = pointerRef.current;
+    if (!pointer.holding) return;
+    const heldMs = performance.now() - pointer.holdStart;
+    pointer.holding = false;
+    if (emitRipple && heldMs >= 140) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      pointer.field = false;
+      pointer.suppressClick = true;
+      ripplesRef.current.push({ x, y, start: performance.now() });
+    }
+  }
+
   function startRipple(event) {
+    const pointer = pointerRef.current;
+    if (pointer.suppressClick) {
+      pointer.suppressClick = false;
+      return;
+    }
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.detail === 0 ? rect.width / 2 : event.clientX - rect.left;
     const y = event.detail === 0 ? rect.height / 2 : event.clientY - rect.top;
-    pointerRef.current.field = false;
+    pointer.field = false;
     ripplesRef.current.push({ x, y, start: performance.now() });
   }
 
   return (
     <button
       type="button"
-      aria-label="Interactive dotted logo. Move the pointer to repel the dots, or click to send out a ripple."
+      data-blueprint="widget.magnetic-logo"
+      aria-label="Interactive dotted logo. Move the pointer to repel the dots, press and hold to attract them, or click to send out a ripple."
       className="relative aspect-square min-w-0 cursor-none touch-manipulation overflow-hidden rounded-[15px] border border-border dark:bg-[#171717] bg-[#F9F8F8]"
       onPointerEnter={updatePointer}
+      onPointerDown={startHold}
       onPointerMove={updatePointer}
-      onPointerLeave={() => {
+      onPointerUp={(event) => endHold(event, { emitRipple: true })}
+      onPointerCancel={(event) => endHold(event, { emitRipple: false })}
+      onPointerLeave={(event) => {
+        endHold(event, { emitRipple: false });
         pointerRef.current.inside = false;
         pointerRef.current.field = false;
+        pointerRef.current.suppressClick = false;
       }}
       onClick={startRipple}
     >

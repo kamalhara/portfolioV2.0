@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useRef } from "react";
 
 // Both letters share a 240 × 320 construction box and a 96-unit stroke.
 // Their boxes are equally spaced around the composition's center at x = 580.
@@ -16,16 +16,43 @@ const diagonalAngle = (Math.atan2(160, 240) * 180) / Math.PI;
 
 export default function MonogramFooter() {
   const id = useId();
+  const fadeRef = useRef(null);
   const fadeId = `${id}-fade`;
   const fadeMaskId = `${id}-fade-mask`;
   const outlineMaskId = `${id}-outline-mask`;
   const inkId = `${id}-ink`;
+
+  function handlePointerMove(event) {
+    const gradient = fadeRef.current;
+    if (!gradient) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const cx = Math.min(
+      100,
+      Math.max(0, ((event.clientX - rect.left) / rect.width) * 100),
+    );
+    const cy = Math.min(
+      100,
+      Math.max(0, ((event.clientY - rect.top) / rect.height) * 100),
+    );
+    gradient.setAttribute("cx", `${cx.toFixed(1)}%`);
+    gradient.setAttribute("cy", `${cy.toFixed(1)}%`);
+  }
+
+  function resetPointer() {
+    const gradient = fadeRef.current;
+    if (!gradient) return;
+    gradient.setAttribute("cx", "50%");
+    gradient.setAttribute("cy", "50%");
+  }
 
   return (
     <div
       className="footer-monogram mt-12"
       role="img"
       aria-label="Kamalveer Singh's KS initials with geometric construction guides"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
     >
       <svg
         viewBox="0 0 1160 700"
@@ -47,7 +74,7 @@ export default function MonogramFooter() {
             <stop stopColor="var(--monogram-strong)" />
             <stop offset="1" stopColor="var(--monogram-soft)" />
           </linearGradient>
-          <radialGradient id={fadeId}>
+          <radialGradient ref={fadeRef} id={fadeId} cx="50%" cy="50%" r="50%">
             <stop offset="35%" stopColor="white" />
             <stop offset="100%" stopColor="black" />
           </radialGradient>

@@ -75,7 +75,7 @@ export default function RotatingQuote({ initialIndex = 0 }) {
 
   return (
     <div
-      className="mx-auto mt-22.5 max-w-135 max-[700px]:mt-20 [font-family:var(--font-geist-mono)]"
+      className="group mx-auto mt-22.5 max-w-135 max-[700px]:mt-20 [font-family:var(--font-geist-mono)]"
       role="region"
       aria-label="Anime quotes"
       onMouseEnter={() => setHovered(true)}
@@ -114,7 +114,7 @@ export default function RotatingQuote({ initialIndex = 0 }) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="mt-4 flex items-center justify-center gap-3 text-muted-foreground">
+      <div className="mt-4 flex items-center justify-center gap-2 text-muted-foreground opacity-40 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
         <button
           type="button"
           className="quote-control"

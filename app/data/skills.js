@@ -4,7 +4,6 @@ import {
   BsChatSquareText,
   BsClaude,
 } from "react-icons/bs";
-import Image from "next/image";
 import CursorLogo from "@/app/ui/CursorLogo";
 import { DiReact } from "react-icons/di";
 import {
@@ -34,7 +33,6 @@ import {
   FaDatabase,
   FaGitAlt,
 } from "react-icons/fa6";
-import { PiNotionLogo } from "react-icons/pi";
 
 export const skillCategories = [
   {
@@ -71,7 +69,7 @@ export const skillCategories = [
       { name: "AWS", icon: <FaAws size={14} /> },
       { name: "Supabase", icon: <SiSupabase size={14} /> },
       { name: "WebSockets", icon: <SiSocketdotio size={14} /> },
-      { name: "git", icon: <FaGitAlt size={14} /> },
+      { name: "Git", icon: <FaGitAlt size={14} /> },
     ],
   },
   {

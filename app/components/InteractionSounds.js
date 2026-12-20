@@ -6,15 +6,17 @@ import { createClickSamples } from "@/app/lib/clickSound";
 const interactiveSelector =
   'button, a[href], summary, input, select, textarea, .cursor-pointer, [role="button"], [role="link"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [role="option"], [data-click-sound]';
 
+export const detentTickEvent = "portfolio:detent-tick";
+
 export default function InteractionSounds() {
   const audioRef = useRef(null);
   const bufferRef = useRef(null);
   const lastClickRef = useRef(-Infinity);
 
-  const playClick = useCallback(() => {
+  const playClick = useCallback((minInterval = 45, gainLevel = 1) => {
     if (document.hidden) return;
     const now = performance.now();
-    if (now - lastClickRef.current < 45) return;
+    if (now - lastClickRef.current < minInterval) return;
     lastClickRef.current = now;
     try {
       const AudioContext = window.AudioContext ?? window.webkitAudioContext;
@@ -34,8 +36,19 @@ export default function InteractionSounds() {
         if (document.hidden || context.state !== "running") return;
         const source = context.createBufferSource();
         source.buffer = bufferRef.current;
-        source.connect(context.destination);
-        source.onended = () => source.disconnect();
+        if (gainLevel < 1) {
+          const gainNode = context.createGain();
+          gainNode.gain.value = gainLevel;
+          source.connect(gainNode);
+          gainNode.connect(context.destination);
+          source.onended = () => {
+            source.disconnect();
+            gainNode.disconnect();
+          };
+        } else {
+          source.connect(context.destination);
+          source.onended = () => source.disconnect();
+        }
         source.start();
       };
       if (context.state === "running") play();
@@ -77,13 +90,16 @@ export default function InteractionSounds() {
       )
         playClick();
     };
+    const onDetentTick = () => playClick(28, 0.55);
     document.addEventListener("click", onClick, true);
     document.addEventListener("auxclick", onClick, true);
     document.addEventListener("mousedown", onDismiss, true);
+    window.addEventListener(detentTickEvent, onDetentTick);
     return () => {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("auxclick", onClick, true);
       document.removeEventListener("mousedown", onDismiss, true);
+      window.removeEventListener(detentTickEvent, onDetentTick);
       if (audioRef.current && audioRef.current.state !== "closed")
         void audioRef.current.close().catch(() => {});
     };

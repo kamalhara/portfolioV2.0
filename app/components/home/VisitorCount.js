@@ -36,13 +36,7 @@ function EyeIcon({ className = "size-3.5" }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle
-        cx="8"
-        cy="8"
-        r="1.9"
-        stroke="currentColor"
-        strokeWidth="1.35"
-      />
+      <circle cx="8" cy="8" r="1.9" stroke="currentColor" strokeWidth="1.35" />
       <circle cx="8" cy="8" r="0.7" fill="currentColor" />
     </svg>
   );
@@ -146,7 +140,6 @@ export default function VisitorCount() {
           <span className="font-semibold tracking-tight text-foreground tabular-nums">
             {live.toLocaleString()}
           </span>
-          <span className="text-muted-foreground/85">watching</span>
         </span>
       )}
       {live != null && count != null && (

@@ -9,6 +9,7 @@ import {
 import ScrollReveal from "@/app/components/ScrollReveal";
 import InteractionSounds from "@/app/components/InteractionSounds";
 import CursorCompanion from "@/app/components/CursorCompanion";
+import BlueprintOverlay from "@/app/components/BlueprintOverlay";
 import { themeInitScript } from "@/app/lib/theme";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -76,6 +77,7 @@ export default function RootLayout({ children }) {
         <ScrollReveal />
         <InteractionSounds />
         <CursorCompanion />
+        <BlueprintOverlay />
       </body>
     </html>
   );

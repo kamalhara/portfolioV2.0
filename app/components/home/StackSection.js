@@ -13,20 +13,28 @@ export default function StackSection() {
       >
         Tech Stack
       </h2>
-      <div className="grid gap-4.25">
+      <div className="divide-y divide-border/60 border-y border-border/60">
         {skillCategories.map((category) => (
-          <div key={category.title}>
-            <h3 className="mb-1.5 text-[13px] text-muted-foreground">
+          <div
+            key={category.title}
+            className="grid grid-cols-[108px_1fr] items-baseline gap-x-4 gap-y-2 py-3 max-[540px]:grid-cols-1"
+          >
+            <h3 className="text-[11.5px] tracking-[0.02em] text-muted-foreground [font-family:var(--font-geist-mono)]">
               {category.title}
             </h3>
-            <ul className="flex flex-wrap gap-1.75">
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               {category.skills.map((skill) => (
                 <li
-                  className="rounded-full border border-border bg-card hover:text-black cursor-pointer dark:hover:text-gray-200 px-2.75 py-0.75 text-xs leading-[1.6] whitespace-nowrap text-muted-foreground [font-family:var(--font-geist-mono)] flex items-center justify-center gap-1.25 transition-[transform,color] duration-200 "
                   key={skill.name}
+                  className="inline-flex items-center gap-1.5 text-[13px] leading-[1.6] whitespace-nowrap text-foreground/85 transition-colors hover:text-foreground"
                 >
-                  {skill.icon}
-                  {skill.name}
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center text-muted-foreground"
+                  >
+                    {skill.icon}
+                  </span>
+                  <span>{skill.name}</span>
                 </li>
               ))}
             </ul>

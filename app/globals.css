@@ -480,10 +480,20 @@ img {
 
 .monogram-guides {
   opacity: 0.14;
+  transition: opacity 0.35s ease;
 }
 
 .monogram-outline {
   opacity: 0.2;
+  transition: opacity 0.35s ease;
+}
+
+.footer-monogram:hover .monogram-guides {
+  opacity: 0.3;
+}
+
+.footer-monogram:hover .monogram-outline {
+  opacity: 0.34;
 }
 
 @keyframes monogram-dash-flow {
@@ -821,9 +831,11 @@ img {
   background: var(--color-card);
 }
 .quote-control {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
+  border-color: transparent;
   background: transparent;
+  cursor: pointer;
 }
 .quote-control:disabled {
   cursor: default;
@@ -918,4 +930,55 @@ img {
   .project-api-preview-large {
     padding: 20px;
   }
+}
+
+/* Blueprint / X-Ray architectural drafting mode */
+.blueprint-grid-overlay {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-foreground) 7.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-foreground) 7.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-foreground) 3%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-foreground) 3%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+}
+
+html.blueprint-mode
+  :is(
+    #main-content > header,
+    #main-content > section,
+    #main-content > footer,
+    #main > header,
+    #main > section,
+    #main > footer,
+    .widget-grid > *,
+    .project-card,
+    .project-detail-section
+  ) {
+  outline: 1px dashed var(--color-border-strong);
+  outline-offset: 4px;
+}
+
+html.blueprint-mode .widget-grid > *,
+html.blueprint-mode .project-card {
+  outline-offset: 0px;
 }

@@ -181,33 +181,6 @@ export default function PortfolioActivity() {
         </div>
       </div>
 
-      <div className="mb-4 grid grid-cols-4 gap-2 max-[620px]:grid-cols-2">
-        {statPills.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.label}
-              className="flex items-center gap-2 rounded-xl border border-border/75 bg-background/55 px-2.5 py-2"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-6 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-card"
-              >
-                <Icon size={12} style={{ color: item.accent }} />
-              </span>
-              <div className="min-w-0 leading-tight">
-                <p className="truncate text-[13px] font-medium text-foreground tabular-nums [font-family:var(--font-geist-mono)]">
-                  {item.value}
-                </p>
-                <p className="truncate text-[10.5px] text-muted-foreground">
-                  {item.label}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
       <div
         className="activity-calendar overflow-x-auto rounded-xl border border-border/60 bg-background/45 px-3 py-3 text-muted-foreground [&_svg]:max-w-none"
         onMouseLeave={() => setHoveredDay(null)}
