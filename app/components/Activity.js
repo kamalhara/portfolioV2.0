@@ -5,14 +5,12 @@ import dynamic from "next/dynamic";
 import { FaGithub } from "react-icons/fa";
 import {
   ArrowUpRight,
-  CalendarCheck2,
   Flame,
   GitCommitHorizontal,
   Moon,
   Palette,
   Sparkles,
   Sprout,
-  Trophy,
   Zap,
 } from "lucide-react";
 import { portfolio } from "@/app/data/portfolio";
@@ -42,14 +40,7 @@ const TIER_ICONS = {
 
 export default function PortfolioActivity() {
   const theme = useTheme();
-  const currentYear = new Date().getFullYear();
-  const yearOptions = [
-    { id: "last", label: "12m" },
-    { id: currentYear, label: String(currentYear) },
-    { id: currentYear - 1, label: String(currentYear - 1) },
-  ];
 
-  const [selectedYear, setSelectedYear] = useState("last");
   const [paletteId, setPaletteId] = useState("spectrum");
   const [hoveredDay, setHoveredDay] = useState(null);
   const [stats, setStats] = useState(null);
@@ -59,10 +50,9 @@ export default function PortfolioActivity() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(
-      `https://github-contributions-api.jogruber.de/v4/kamalhara?y=${encodeURIComponent(String(selectedYear))}`,
-      { signal: controller.signal },
-    )
+    fetch("https://github-contributions-api.jogruber.de/v4/kamalhara?y=last", {
+      signal: controller.signal,
+    })
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
         if (!payload?.contributions) return;
@@ -72,7 +62,7 @@ export default function PortfolioActivity() {
       .catch(() => {});
 
     return () => controller.abort();
-  }, [selectedYear]);
+  }, []);
 
   function cyclePalette() {
     setPaletteId((prev) => {
@@ -81,104 +71,47 @@ export default function PortfolioActivity() {
     });
   }
 
-  const statPills = [
-    {
-      label: "commits",
-      value: stats ? stats.total.toLocaleString() : "—",
-      icon: GitCommitHorizontal,
-      accent: activeColors[3],
-    },
-    {
-      label: "streak",
-      value: stats ? `${stats.currentStreak}d` : "—",
-      icon: Flame,
-      accent: activeColors[4],
-    },
-    {
-      label: "best run",
-      value: stats ? `${stats.longestStreak}d` : "—",
-      icon: Trophy,
-      accent: activeColors[2],
-    },
-    {
-      label: "active days",
-      value: stats ? String(stats.activeDays) : "—",
-      icon: CalendarCheck2,
-      accent: activeColors[1],
-    },
-  ];
-
   return (
     <div className="overflow-hidden rounded-[15px] border border-border bg-card p-4 max-[520px]:p-3.5">
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            href={portfolio.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-ph-capture-attribute-action="social-click"
-            data-ph-capture-attribute-platform="github"
-            data-ph-capture-attribute-location="activity"
-            className="ui-nudge inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-border-strong"
-          >
-            <FaGithub size={13} aria-hidden="true" />
-            <span className="[font-family:var(--font-geist-mono)]">
-              @kamalhara
-            </span>
-            <ArrowUpRight
-              size={11}
-              className="text-muted-foreground"
-              aria-hidden="true"
-            />
-          </a>
-
-          <button
-            type="button"
-            onClick={cyclePalette}
-            title={`Color partition: ${palette.label} (click to switch)`}
-            className="ui-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border/80 bg-background/55 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground [font-family:var(--font-geist-mono)]"
-          >
-            <Palette size={11} aria-hidden="true" />
-            <span>{palette.label}</span>
-            <span
-              className="inline-flex items-center gap-0.5"
-              aria-hidden="true"
-            >
-              {activeColors.slice(1).map((color, index) => (
-                <span
-                  key={`${paletteId}-${index}`}
-                  className="size-1.5 rounded-[2px]"
-                  style={{ backgroundColor: color }}
-                />
-              ))}
-            </span>
-          </button>
-        </div>
-
-        <div
-          className="flex items-center gap-1 rounded-lg border border-border/80 bg-background/60 p-0.5"
-          role="group"
-          aria-label="Contribution timeframe"
+        <a
+          href={portfolio.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ph-capture-attribute-action="social-click"
+          data-ph-capture-attribute-platform="github"
+          data-ph-capture-attribute-location="activity"
+          className="ui-nudge inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-border-strong"
         >
-          {yearOptions.map((option) => {
-            const active = selectedYear === option.id;
-            return (
-              <button
-                key={String(option.id)}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedYear(option.id)}
-                className={`cursor-pointer rounded-md border px-2 py-0.5 text-[11px] transition-colors [font-family:var(--font-geist-mono)] ${
-                  active
-                    ? "border-border bg-card text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
+          <FaGithub size={13} aria-hidden="true" />
+          <span className="[font-family:var(--font-geist-mono)]">
+            @kamalhara
+          </span>
+          <ArrowUpRight
+            size={11}
+            className="text-muted-foreground"
+            aria-hidden="true"
+          />
+        </a>
+
+        <button
+          type="button"
+          onClick={cyclePalette}
+          title={`Color partition: ${palette.label} (click to switch)`}
+          className="ui-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border/80 bg-background/55 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground [font-family:var(--font-geist-mono)]"
+        >
+          <Palette size={11} aria-hidden="true" />
+          <span>{palette.label}</span>
+          <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+            {activeColors.slice(1).map((color, index) => (
+              <span
+                key={`${paletteId}-${index}`}
+                className="size-1.5 rounded-[2px]"
+                style={{ backgroundColor: color }}
+              />
+            ))}
+          </span>
+        </button>
       </div>
 
       <div
@@ -192,7 +125,6 @@ export default function PortfolioActivity() {
             light: palette.light,
             dark: palette.dark,
           }}
-          year={selectedYear}
           blockSize={10}
           blockMargin={3}
           blockRadius={3}
