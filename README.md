@@ -17,6 +17,8 @@ Open [http://localhost:3000](http://localhost:3000).
 - `app/data/portfolio.js` — introduction, contact links, and project summaries
 - `app/data/project.js` — project descriptions, links, and screenshots
 - `app/data/experience.js` — work experience
+- `app/data/openSource.js` — verified GitHub open-source snapshot and merged PRs
+- `app/lib/openSource.js` — open-source filtering and formatting helpers
 - `app/data/skills.js` — tech stack
 - `app/data/assistantFacts.js` — public professional details for the assistant
 - `app/components/Assisstant.js` — existing assistant dialog and Worker client
@@ -125,5 +127,4 @@ age), project explanations, and role-fit assessments use AI-generated wording.
 Salary, private information, and weakness questions keep controlled replies;
 unsupported questions are referred to Kamal or the portfolio. If AI providers
 fail, the Worker falls back to verified portfolio text. Update the
-public resume and these data files together when facts change
-fr
+public resume and these data files together when facts change.

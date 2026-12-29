@@ -2,6 +2,11 @@ import { assistantFacts } from "../../app/data/assistantFacts.js";
 import { portfolio } from "../../app/data/portfolio.js";
 import { projects } from "../../app/data/project.js";
 import { experiences } from "../../app/data/experience.js";
+import {
+  mergedPullRequests,
+  openSourceProfile,
+  openSourceRepos,
+} from "../../app/data/openSource.js";
 
 export type KnowledgeLink = {
   label: string;
@@ -231,9 +236,46 @@ const projectSections: KnowledgeSection[] = projects.flatMap(
   },
 );
 
+const openSourceSections: KnowledgeSection[] = [
+  {
+    id: "open-source:overview",
+    title: "Open source contributions",
+    text: `${portfolio.name} (${openSourceProfile.username}) has ${openSourceProfile.stats.totalMergedPrs} merged pull requests (${openSourceProfile.stats.upstreamMergedPrs} upstream across ${openSourceRepos
+      .filter((repo) => repo.scope === "upstream")
+      .map((repo) => repo.nameWithOwner)
+      .join(" and ")}), ${openSourceProfile.stats.publicCommitsLastYear} public commit contributions over the 12 months ending ${openSourceProfile.syncedAt}, and ${openSourceProfile.stats.publicRepos} public repositories.`,
+    links: [
+      { label: "Open Source", href: "/#opensource" },
+      { label: "GitHub", href: openSourceProfile.profileUrl },
+    ],
+  },
+  ...openSourceRepos.map((repo) => {
+    const repoPrs = mergedPullRequests.filter(
+      (pr) => pr.repo === repo.nameWithOwner,
+    );
+    return {
+      id: `open-source:${repo.name.toLowerCase()}`,
+      title: `Open source: ${repo.nameWithOwner}`,
+      text: joinFacts([
+        `Repository: ${repo.nameWithOwner} (${repo.role}, ${repo.stars} stars as of ${openSourceProfile.syncedAt}).`,
+        repo.contributionSummary,
+        ...repoPrs.map((pr) => `Merged PR #${pr.number} (${pr.title}): ${pr.summary}`),
+      ]),
+      links: [
+        { label: repo.nameWithOwner, href: repo.url },
+        ...repoPrs.slice(0, 2).map((pr) => ({
+          label: `PR #${pr.number}`,
+          href: pr.url,
+        })),
+      ],
+    };
+  }),
+];
+
 export const knowledge: KnowledgeSection[] = [
   ...profileSections,
   ...experienceSections,
+  ...openSourceSections,
   ...projectSections,
 ];
 
