@@ -5,6 +5,7 @@ import ActivitySection from "./home/ActivitySection";
 import ExperienceSection from "./home/ExperienceSection";
 import HomeFooter from "./home/HomeFooter";
 import IntroSection from "./home/IntroSection";
+import OpenSourceSection from "./home/OpenSourceSection";
 import ProjectsSection from "./home/ProjectsSection";
 import StackSection from "./home/StackSection";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <PortfolioWidgets />
         <ProjectsSection />
         <ExperienceSection />
+        <OpenSourceSection />
         <AboutSection />
         <StackSection />
         <ActivitySection />

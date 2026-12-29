@@ -7,6 +7,7 @@ import {
   DraftingCompass,
   FileText,
   FolderKanban,
+  GitPullRequest,
   HeartHandshake,
   House,
   HousesIcon,
@@ -63,6 +64,12 @@ const quickLinks = [
     href: "/#experience",
     icon: BriefcaseBusiness,
     shortcut: "E",
+  },
+  {
+    label: "Open source",
+    description: "Merged PRs & packages",
+    href: "/#opensource",
+    icon: GitPullRequest,
   },
   {
     label: "About",
