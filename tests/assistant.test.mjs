@@ -70,6 +70,15 @@ test("knowledge contains distinct project, skill, experience, and contact sectio
   assert.ok(ids.includes("resume"));
   assert.ok(ids.includes("showcase-projects"));
   assert.ok(ids.includes("assessment:world-wise"));
+  assert.ok(ids.includes("open-source:overview"));
+  assert.ok(ids.includes("open-source:appwrite"));
+});
+
+test("text retrieval surfaces verified open-source contributions", () => {
+  const results = rankByText(knowledge, "Appwrite open source pull requests");
+  assert.equal(results[0].id, "open-source:appwrite");
+  assert.match(results[0].text, /18146/);
+  assert.match(results[0].text, /18145/);
 });
 
 test("best-project evidence follows the recruiter showcase, not World Wise", () => {
